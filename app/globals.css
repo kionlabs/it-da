@@ -82,7 +82,7 @@
   width: 1px;
   height: 80%;
   background: #765168;
-  animation: study-badge-caret 90ms step-end both;
+  animation: study-badge-caret 40ms step-end both;
   animation-delay: inherit;
 }
 

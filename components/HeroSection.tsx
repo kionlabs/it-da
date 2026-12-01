@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpenCheck, MonitorPlay, Sparkles } from 'lucide-react';
 
 const studyDays = ['1', '2', '3', '4', '5', '6', '7'];
+const typingIntervalMs = 40;
 const badgePrefix = Array.from('최대 주');
 const badgeSuffix = Array.from('일 수업 및 관리');
 const studyScreens = [
@@ -25,19 +26,19 @@ export default function HeroSection() {
             <span className="sr-only">최대 주 1일부터 7일까지 일 수업 및 관리</span>
             <span aria-hidden="true" className="inline-flex whitespace-nowrap">
               {badgePrefix.map((character, index) => (
-                <span key={index} className="study-badge-char relative whitespace-pre" style={{ animationDelay: `${index * 90}ms` }}>{character}</span>
+                <span key={index} className="study-badge-char relative whitespace-pre" style={{ animationDelay: `${index * typingIntervalMs}ms` }}>{character}</span>
               ))}
             </span>
             <span aria-hidden="true" className="inline-flex items-center gap-0.5">
               {studyDays.map((day, index) => (
-                <span key={day} className="study-badge-char relative flex h-4 w-4 items-center justify-center rounded-full bg-[#765168] text-[9px] leading-none text-white sm:h-[18px] sm:w-[18px] sm:text-[10px]" style={{ animationDelay: `${(badgePrefix.length + index) * 90}ms` }}>
+                <span key={day} className="study-badge-char relative flex h-4 w-4 items-center justify-center rounded-full bg-[#765168] text-[9px] leading-none text-white sm:h-[18px] sm:w-[18px] sm:text-[10px]" style={{ animationDelay: `${(badgePrefix.length + index) * typingIntervalMs}ms` }}>
                   {day}
                 </span>
               ))}
             </span>
             <span aria-hidden="true" className="inline-flex whitespace-nowrap">
               {badgeSuffix.map((character, index) => (
-                <span key={index} className="study-badge-char relative whitespace-pre" style={{ animationDelay: `${(badgePrefix.length + studyDays.length + index) * 90}ms` }}>{character}</span>
+                <span key={index} className="study-badge-char relative whitespace-pre" style={{ animationDelay: `${(badgePrefix.length + studyDays.length + index) * typingIntervalMs}ms` }}>{character}</span>
               ))}
             </span>
           </div>
