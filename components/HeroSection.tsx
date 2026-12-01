@@ -1,7 +1,14 @@
-import Image from 'next/image';
 import { ArrowRight, BookOpenCheck, MonitorPlay, Sparkles } from 'lucide-react';
 
 const studyDays = ['1', '2', '3', '4', '5', '6', '7'];
+const studyScreens = [
+  { position: '10.6% 13.4%', label: '첫 번째 학생의 학습 화면' },
+  { position: '52.9% 13.4%', label: '두 번째 학생의 학습 화면' },
+  { position: '96.8% 13.4%', label: '세 번째 학생의 학습 화면' },
+  { position: '10.6% 58.8%', label: '네 번째 학생의 학습 화면' },
+  { position: '52.9% 58.8%', label: '다섯 번째 학생의 학습 화면' },
+  { position: '96.8% 58.8%', label: '여섯 번째 학생의 학습 화면' },
+];
 
 export default function HeroSection() {
   return (
@@ -57,28 +64,34 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[680px] lg:mx-0">
-          <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#E2CBD8] via-[#F7E9DE] to-[#D6B6C9] opacity-70 blur-lg" />
-          <div className="relative overflow-hidden rounded-[1.5rem] border-[6px] border-white bg-[#221B2D] shadow-[0_24px_65px_rgba(77,49,65,0.18)] sm:border-[9px] sm:rounded-[2rem]">
-            <Image
-              src="/images/02_screen.webp"
-              alt="온라인 독서실에서 여러 학생의 학습을 관리하는 화면 예시"
-              width={1399}
-              height={725}
-              priority
-              sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, 100vw"
-              className="h-auto w-full saturate-[0.65] contrast-[0.94] sepia-[0.08]"
-            />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#B18A9F]/10 mix-blend-screen" />
+        <div className="relative mx-auto w-full max-w-[680px] pt-8 lg:mx-0">
+          <div aria-hidden="true" className="absolute -inset-x-3 bottom-0 top-8 rounded-[2rem] bg-gradient-to-br from-[#E2CBD8] via-[#F7E9DE] to-[#D6B6C9] opacity-70 blur-lg" />
+          <div className="study-room-bubble absolute right-2 top-0 z-20 rounded-2xl border border-[#E1CBD6] bg-white px-4 py-2.5 text-xs font-black text-[#765168] shadow-lg shadow-[#765168]/15 sm:right-5 sm:px-5 sm:py-3 sm:text-sm">
+            1:1 과외비 하나에 모두 포함!
+            <span aria-hidden="true" className="absolute -bottom-1.5 right-7 h-3 w-3 rotate-45 border-b border-r border-[#E1CBD6] bg-white" />
           </div>
-          <div className="relative mx-auto -mt-5 flex w-[90%] items-center justify-between gap-3 rounded-2xl border border-[#E3D5DB] bg-white/95 px-4 py-3 shadow-lg shadow-[#765168]/10 sm:-mt-7 sm:px-6 sm:py-4">
-            <div className="min-w-0">
-              <p className="text-[10px] font-black tracking-[0.14em] text-[#765168] sm:text-xs">1:1 과외 × 온라인 독서실</p>
-              <p className="mt-1 text-xs font-extrabold text-slate-900 break-keep sm:text-base">수업의 계획을, 수업 없는 날의 실천으로</p>
+          <div className="study-room-board relative overflow-hidden rounded-[1.5rem] border-[6px] border-white bg-[#292233] shadow-[0_24px_65px_rgba(77,49,65,0.18)] sm:rounded-[2rem] sm:border-[9px]">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#352B3D] px-4 py-3 text-white sm:px-5 sm:py-4">
+              <span className="text-xs font-extrabold tracking-tight sm:text-sm">잇다과외 <span className="font-semibold text-white/70">온라인 독서실</span></span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white/90 sm:text-xs">
+                <span aria-hidden="true" className="study-room-live-dot h-1.5 w-1.5 rounded-full bg-[#83D7AB]" />
+                집중 학습 중
+              </span>
             </div>
-            <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#F2E5EC] text-[#765168] sm:h-11 sm:w-11">
-              <BookOpenCheck className="h-5 w-5" />
-            </span>
+            <div role="img" aria-label="온라인 독서실에서 여섯 학생이 각자의 책상에서 공부하는 화면 예시" className="grid grid-cols-2 gap-1.5 p-2 sm:gap-2.5 sm:p-3 lg:grid-cols-3">
+              {studyScreens.map((screen, index) => (
+                <div
+                  key={screen.label}
+                  aria-hidden="true"
+                  className="study-room-screen aspect-[1.89] rounded-md bg-[#D8C9BF] bg-[url('/images/02_screen.webp')] bg-[length:339.6%_auto] bg-no-repeat saturate-[0.7] contrast-[0.96] sm:rounded-lg"
+                  style={{ backgroundPosition: screen.position, animationDelay: `${index * 110}ms` }}
+                />
+              ))}
+            </div>
+            <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#352B3D] px-4 py-2.5 text-[10px] font-semibold text-white/75 sm:px-5 sm:text-xs">
+              <span>수업 없는 날에도 이어지는 공부</span>
+              <span>감독선생님 실시간 관리</span>
+            </div>
           </div>
         </div>
       </div>
