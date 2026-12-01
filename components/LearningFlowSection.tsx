@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
 
 const steps = [
   {
@@ -59,7 +58,8 @@ export default function LearningFlowSection() {
             계획부터 실천까지,<br className="sm:hidden" /> 공부는 이어집니다.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 break-keep sm:text-xl">
-            무료수업에서 학교와 학생을 함께 살핀 뒤, 1:1 과외와 온라인 독서실에서의 실천을 연결합니다.
+            <span className="md:block md:whitespace-nowrap">무료수업에서 학교와 학생을 함께 살핀 뒤, 1:1 과외와</span>{' '}
+            <span className="md:block md:whitespace-nowrap">온라인 독서실에서의 실천을 연결합니다.</span>
           </p>
         </div>
 
@@ -84,11 +84,6 @@ export default function LearningFlowSection() {
           </ol>
         </div>
 
-        <div className="mt-12 text-center">
-          <a href="#lead-form" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#765168] px-7 py-3 text-base font-extrabold text-white shadow-lg shadow-[#765168]/15 transition hover:bg-[#604254] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C5A8BA]">
-            무료 시범수업으로 시작하기 <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </a>
-        </div>
       </div>
     </section>
   );
