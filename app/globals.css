@@ -59,6 +59,33 @@
   50% { opacity: 0.7; box-shadow: 0 4px 20px rgba(118, 81, 104, 0.48); }
 }
 
+@keyframes study-badge-type {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes study-badge-caret {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.study-badge-char {
+  opacity: 0;
+  animation: study-badge-type 1ms step-end both;
+}
+
+.study-badge-char::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -2px;
+  width: 1px;
+  height: 80%;
+  background: #765168;
+  animation: study-badge-caret 90ms step-end both;
+  animation-delay: inherit;
+}
+
 @keyframes study-room-board-enter {
   from { opacity: 0; transform: translateY(18px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -159,6 +186,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .study-badge-char {
+    opacity: 1;
+    animation: none;
+  }
+
+  .study-badge-char::after {
+    display: none;
+  }
+
   .study-room-board,
   .study-room-screen,
   .study-room-bubble,
