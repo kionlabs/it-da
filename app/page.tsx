@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
-import ValueProposition from '@/components/ValueProposition';
+import LearningFlowSection from '@/components/LearningFlowSection';
 import TutoringReasonsSection from '@/components/TutoringReasonsSection';
 import CoreProcessSection from '@/components/CoreProcessSection';
 import TeacherShowcase from '@/components/TeacherShowcase';
@@ -89,7 +89,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <ValueProposition />
+        <LearningFlowSection />
         <TutoringReasonsSection />
         <CoreProcessSection />
         <TeacherShowcase />

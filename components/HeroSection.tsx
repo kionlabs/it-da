@@ -1,9 +1,6 @@
-import { ArrowRight, BookOpenCheck, MonitorPlay, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpenCheck, MonitorPlay } from 'lucide-react';
+import StudyDaysBadge from './StudyDaysBadge';
 
-const studyDays = ['1', '2', '3', '4', '5', '6', '7'];
-const typingIntervalMs = 40;
-const badgePrefix = Array.from('최대 주');
-const badgeSuffix = Array.from('일 수업 및 관리');
 const studyScreens = [
   { position: '10.6% 13%', label: '첫 번째 학생의 학습 화면' },
   { position: '52.9% 13%', label: '두 번째 학생의 학습 화면' },
@@ -21,27 +18,7 @@ export default function HeroSection() {
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pb-14 pt-14 sm:px-8 sm:py-16 lg:min-h-[680px] lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14 lg:py-20">
         <div className="relative z-10 max-w-xl">
-          <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#DCCBD5] bg-white/85 px-4 py-2.5 text-[11px] font-extrabold text-[#765168] shadow-sm sm:text-xs">
-            <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span className="sr-only">최대 주 1일부터 7일까지 일 수업 및 관리</span>
-            <span aria-hidden="true" className="inline-flex whitespace-nowrap">
-              {badgePrefix.map((character, index) => (
-                <span key={index} className="study-badge-char relative whitespace-pre" style={{ animationDelay: `${index * typingIntervalMs}ms` }}>{character}</span>
-              ))}
-            </span>
-            <span aria-hidden="true" className="inline-flex items-center gap-0.5">
-              {studyDays.map((day, index) => (
-                <span key={day} className="study-badge-char relative flex h-4 w-4 items-center justify-center rounded-full bg-[#765168] text-[9px] leading-none text-white sm:h-[18px] sm:w-[18px] sm:text-[10px]" style={{ animationDelay: `${(badgePrefix.length + index) * typingIntervalMs}ms` }}>
-                  {day}
-                </span>
-              ))}
-            </span>
-            <span aria-hidden="true" className="inline-flex whitespace-nowrap">
-              {badgeSuffix.map((character, index) => (
-                <span key={index} className="study-badge-char relative whitespace-pre" style={{ animationDelay: `${(badgePrefix.length + studyDays.length + index) * typingIntervalMs}ms` }}>{character}</span>
-              ))}
-            </span>
-          </div>
+          <StudyDaysBadge />
 
           <h1 className="mt-7 text-[clamp(2.25rem,6.5vw,3.5rem)] font-black leading-[1.13] tracking-[-0.055em] text-slate-950 break-keep lg:text-[clamp(2.7rem,3.6vw,3.8rem)]">
             과외가 끝나도,<br />
