@@ -38,7 +38,7 @@ export default function StudyDaysBadge() {
     `relative whitespace-pre ${index < visibleCount ? 'opacity-100' : 'opacity-0'} ${index + 1 === visibleCount && visibleCount < totalCharacters ? 'study-badge-current' : ''}`;
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#DCCBD5] bg-white/85 px-4 py-2.5 text-[11px] font-extrabold text-[#765168] shadow-sm sm:text-xs">
+    <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#DCCBD5] bg-white/85 px-4 py-2.5 text-[13px] font-extrabold text-[#765168] shadow-sm sm:text-sm">
       <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0" />
       <span className="sr-only">최대 주 1일부터 7일까지 일 수업 및 관리</span>
       <span aria-hidden="true" className="inline-flex whitespace-nowrap">
@@ -48,7 +48,7 @@ export default function StudyDaysBadge() {
       </span>
       <span aria-hidden="true" className="inline-flex items-center gap-0.5">
         {days.map((day, index) => (
-          <span key={day} className={`${characterClass(prefix.length + index)} flex h-4 w-4 items-center justify-center rounded-full bg-[#765168] text-[9px] leading-none text-white sm:h-[18px] sm:w-[18px] sm:text-[10px]`}>
+          <span key={day} className={`${characterClass(prefix.length + index)} flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#765168] text-[11px] leading-none text-white sm:h-5 sm:w-5 sm:text-xs`}>
             {day}
           </span>
         ))}

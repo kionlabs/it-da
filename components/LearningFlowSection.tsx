@@ -1,17 +1,5 @@
-import {
-  ArrowRight,
-  BookOpenCheck,
-  CalendarCheck2,
-  ChartNoAxesCombined,
-  ClipboardCheck,
-  GraduationCap,
-  MonitorPlay,
-  NotebookPen,
-  School,
-  SearchCheck,
-  Target,
-  UserRoundCheck,
-} from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 
 const steps = [
   {
@@ -20,7 +8,8 @@ const steps = [
     description: '현재 학습 수준과 학교의 시험 흐름을 함께 살펴 첫 계획의 방향을 정합니다.',
     tags: ['학습 진단', '학교 정보'],
     color: 'bg-[#5279A3]',
-    diagram: [School, SearchCheck, ClipboardCheck],
+    image: '/images/learning-flow-01.png',
+    imageAlt: '선생님과 학생이 학교 시험 자료를 함께 살펴보는 모습',
   },
   {
     number: '02',
@@ -28,7 +17,8 @@ const steps = [
     description: '학년·과목·일정에 맞춰 과외와 온라인 독서실에서 실천할 계획을 세웁니다.',
     tags: ['스쿨핏', '주간 계획'],
     color: 'bg-[#936876]',
-    diagram: [Target, CalendarCheck2, NotebookPen],
+    image: '/images/learning-flow-02.png',
+    imageAlt: '학생이 달력과 학습 계획표를 작성하는 모습',
   },
   {
     number: '03',
@@ -36,7 +26,8 @@ const steps = [
     description: '선생님과 개념을 이해하고 숙제·오답·다음 수업까지의 목표를 정리합니다.',
     tags: ['맞춤 수업', '오답 점검'],
     color: 'bg-[#344D73]',
-    diagram: [UserRoundCheck, BookOpenCheck, GraduationCap],
+    image: '/images/learning-flow-03.png',
+    imageAlt: '선생님과 학생이 책과 노트북으로 1대1 수업하는 모습',
   },
   {
     number: '04',
@@ -44,7 +35,8 @@ const steps = [
     description: '수업에서 정한 공부를 감독선생님과 함께 실천하고 학습 기록을 남깁니다.',
     tags: ['실천', '학습 기록'],
     color: 'bg-[#347F8B]',
-    diagram: [MonitorPlay, NotebookPen, ClipboardCheck],
+    image: '/images/learning-flow-04.png',
+    imageAlt: '학생이 온라인 수업 화면과 함께 스스로 공부하는 모습',
   },
   {
     number: '05',
@@ -52,7 +44,8 @@ const steps = [
     description: '한 주의 실천 기록을 확인하고 부족한 부분을 다음 계획에 반영합니다.',
     tags: ['피드백', '계획 조정'],
     color: 'bg-[#537A68]',
-    diagram: [ClipboardCheck, ChartNoAxesCombined, Target],
+    image: '/images/learning-flow-05.png',
+    imageAlt: '선생님과 학생이 학습 기록과 다음 목표를 확인하는 모습',
   },
 ];
 
@@ -73,7 +66,7 @@ export default function LearningFlowSection() {
         <div className="relative mt-16">
           <div aria-hidden="true" className="absolute inset-x-8 top-0 hidden h-px bg-[#BFA8B6] xl:block" />
           <ol className="grid gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-5 xl:gap-3">
-            {steps.map(({ number, title, description, tags, color, diagram }) => (
+            {steps.map(({ number, title, description, tags, color, image, imageAlt }) => (
               <li key={number} className={`relative flex min-h-[340px] flex-col rounded-[1.35rem] p-6 text-white shadow-[0_14px_32px_rgba(47,55,72,0.14)] sm:min-h-[370px] ${color}`}>
                 <span className="absolute -top-[22px] left-5 z-10 rounded-full border border-[#BFA8B6] bg-white px-4 py-2 text-sm font-extrabold text-slate-900 shadow-sm sm:text-base">
                   STEP {number}
@@ -83,15 +76,8 @@ export default function LearningFlowSection() {
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {tags.map((tag) => <span key={tag} className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-slate-800 sm:text-sm">{tag}</span>)}
                 </div>
-                <div aria-hidden="true" className="mt-auto flex items-center justify-center gap-2 pt-8 text-white/95 xl:gap-1">
-                  {diagram.map((Icon, index) => (
-                    <div key={index} className="flex items-center gap-2 xl:gap-1">
-                      <div className="grid h-12 w-12 place-items-center rounded-xl border border-white/55 bg-white/10 sm:h-14 sm:w-14 xl:h-10 xl:w-10">
-                        <Icon className="h-7 w-7 sm:h-8 sm:w-8 xl:h-6 xl:w-6" strokeWidth={1.6} />
-                      </div>
-                      {index < diagram.length - 1 && <ArrowRight className="h-4 w-4 shrink-0 text-white/75" strokeWidth={2} />}
-                    </div>
-                  ))}
+                <div className="relative mt-auto h-36 w-full pt-5 sm:h-44 xl:h-36">
+                  <Image src={image} alt={imageAlt} fill sizes="(min-width: 1280px) 220px, (min-width: 768px) 300px, 90vw" className="object-contain object-bottom" />
                 </div>
               </li>
             ))}

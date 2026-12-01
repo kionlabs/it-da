@@ -55,7 +55,7 @@ export default function HeroSection() {
 
         <div className="relative mx-auto w-full max-w-[680px] pt-8 lg:mx-0">
           <div aria-hidden="true" className="absolute -inset-x-3 bottom-0 top-8 rounded-[2rem] bg-gradient-to-br from-[#E2CBD8] via-[#F7E9DE] to-[#D6B6C9] opacity-70 blur-lg" />
-          <div className="study-room-bubble absolute right-2 top-0 z-20 rounded-2xl border border-[#E1CBD6] bg-white px-4 py-2.5 text-xs font-black text-[#765168] shadow-lg shadow-[#765168]/15 sm:right-5 sm:px-5 sm:py-3 sm:text-sm">
+          <div className="study-room-bubble absolute right-2 top-0 z-20 rounded-2xl border border-[#E1CBD6] bg-white px-4 py-2.5 text-sm font-black text-[#765168] shadow-lg shadow-[#765168]/15 sm:right-5 sm:px-5 sm:py-3 sm:text-base">
             1:1 과외비 하나에 모두 포함!
             <span aria-hidden="true" className="absolute -bottom-1.5 right-7 h-3 w-3 rotate-45 border-b border-r border-[#E1CBD6] bg-white" />
           </div>
